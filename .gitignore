@@ -1,0 +1,18 @@
+# Raw and intermediate sequencing data (large, regenerable)
+*.fastq
+*.fastq.gz
+*.sra
+*.bam
+*.sam
+*.fasta
+!genome_accessions.md
+
+# Assembly working directories
+assembly/
+assembly_mdr/
+K*/
+misc/
+
+# OS/editor junk
+.DS_Store
+*.swp
