@@ -1,5 +1,9 @@
 # Genomic Detection of Antimicrobial Resistance in *Escherichia coli*
 
+**Author:** Muhammad Taha Sultan — BS Bioinformatics, Quaid-i-Azam University, Islamabad  
+[Website](https://muhammadtahasultan020.github.io) · [GitHub profile](https://github.com/MuhammadTahaSultan020)
+
+
 An assembly-based AMR screening pipeline (SPAdes + NCBI AMRFinderPlus), validated against a known-clean negative control and a published, phenotypically-confirmed multidrug-resistant clinical isolate.
 
 ## Overview
@@ -98,4 +102,8 @@ amrfinder -n assembly_output/contigs.fasta -O Escherichia --plus -o amr_results.
 
 ## Relationship to Other Projects in This Portfolio
 
-This project reuses raw sequencing data and environment-management conventions from [ecoli-variant-calling-project](https://github.com/MuhammadTahaSultan020), extending that DNA-sequencing infrastructure into a new analysis type (AMR gene detection) rather than variant calling.
+This project reuses raw sequencing data and environment-management conventions from [-Ecoli-variant-calling](https://github.com/MuhammadTahaSultan020/-Ecoli-variant-calling), extending that DNA-sequencing infrastructure into a new analysis type (AMR gene detection) rather than variant calling.
+
+---
+
+Part of the bioinformatics portfolio of **Muhammad Taha Sultan** (BS Bioinformatics, Quaid-i-Azam University, Islamabad). More projects: [https://muhammadtahasultan020.github.io](https://muhammadtahasultan020.github.io) · [github.com/MuhammadTahaSultan020](https://github.com/MuhammadTahaSultan020)
