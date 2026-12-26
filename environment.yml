@@ -113,4 +113,3 @@ dependencies:
   - wget=1.25.0
   - zlib=1.3.2
   - zstd=1.5.7
-prefix: /home/tahakhan/miniconda3/envs/amr-analysis
