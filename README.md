@@ -12,8 +12,8 @@ This project screens *E. coli* genomes for acquired and intrinsic antimicrobial 
 
 The pipeline was deliberately validated at both ends of the expected spectrum before being trusted on new data:
 
-- **Negative control:** a laboratory reference strain (*E. coli* K-12, SRR2584863) — correctly returned zero acquired resistance genes.
-- **Positive control:** a real, published multidrug-resistant clinical bloodstream isolate — achieved 100% concordance with the source paper's independently confirmed genotypic and phenotypic resistance profile.
+- **Negative control:** a laboratory reference strain (*E. coli* K-12, SRR2584863) — correctly returned zero acquired (core-scope) resistance genes; plus-scope intrinsic features (acrF, mdtM, blaEC) and virulence/stress hits are listed in `amr_results.tsv`.
+- **Positive control:** a real, published multidrug-resistant clinical bloodstream isolate — achieved 100% concordance for the seven resistance genes reported in the source paper, matching its independently confirmed genotypic and phenotypic resistance profile.
 
 ## Methodology
 
@@ -44,7 +44,7 @@ An initial attempt at a positive control used a wastewater-derived MDR isolate (
 
 ## Stage 3: Validated Positive Case (Clinical Isolate, Strain 266631E)
 
-Switched to a published clinical bloodstream isolate from a sepsis patient (bioRxiv, July 2025) — a near-sterile specimen type, avoiding the contamination risk seen in Stage 2. The genome was already a finished hybrid Illumina+Nanopore assembly (chromosome + 9 plasmid/other contigs), so no local assembly was needed at all.
+Switched to a published clinical bloodstream isolate from a sepsis patient (bioRxiv 10.1101/2025.03.21.644136) — a near-sterile specimen type, avoiding the contamination risk seen in Stage 2. The genome was already a finished hybrid Illumina+Nanopore assembly (chromosome + 9 plasmid/other contigs), so no local assembly was needed at all.
 
 ### Result: 100% concordance with the published resistance profile
 
@@ -55,7 +55,7 @@ Switched to a published clinical bloodstream isolate from a sepsis patient (bioR
 | aadA5 | Yes | Yes (100% identity) | Plasmid |
 | dfrA17 | Yes | Yes (100% identity) | Plasmid |
 | mph(A) | Yes | Yes (100% identity) | Plasmid |
-| qacE | Yes | Yes (100% identity) | Plasmid |
+| qacEdelta1 (reported as qacE) | Yes | Yes (100% identity) | Plasmid |
 | sul1 | Yes | Yes (100% identity) | Plasmid |
 
 The plasmid-borne acquired genes co-localize on a single plasmid contig (CP183491.1), consistent with the paper's IncF-type resistance plasmid; blaCTX-M-15 is additionally present in two chromosomal copies, and blaEC was detected on CP183490.1, matching the paper's own description of an IncF-type resistance plasmid. Additional quinolone-resistance point mutations (gyrA, parC, parE) and aac(3)-IIe were also detected, consistent with the paper's confirmed phenotypic resistance to ciprofloxacin and gentamicin.
