@@ -58,7 +58,7 @@ Switched to a published clinical bloodstream isolate from a sepsis patient (bioR
 | qacE | Yes | Yes (100% identity) | Plasmid |
 | sul1 | Yes | Yes (100% identity) | Plasmid |
 
-All acquired resistance genes were correctly localized to a single plasmid, matching the paper's own description of an IncF-type resistance plasmid. Additional quinolone-resistance point mutations (gyrA, parC, parE) and aac(3)-IIe were also detected, consistent with the paper's confirmed phenotypic resistance to ciprofloxacin and gentamicin.
+The plasmid-borne acquired genes co-localize on a single plasmid contig (CP183491.1), consistent with the paper's IncF-type resistance plasmid; blaCTX-M-15 is additionally present in two chromosomal copies, and blaEC was detected on CP183490.1, matching the paper's own description of an IncF-type resistance plasmid. Additional quinolone-resistance point mutations (gyrA, parC, parE) and aac(3)-IIe were also detected, consistent with the paper's confirmed phenotypic resistance to ciprofloxacin and gentamicin.
 
 ## Data Sources
 
