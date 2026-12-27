@@ -4,6 +4,8 @@
 [Website](https://muhammadtahasultan020.github.io) · [GitHub profile](https://github.com/MuhammadTahaSultan020)
 
 
+[![CI](https://github.com/MuhammadTahaSultan020/ecoli-amr-detection/actions/workflows/ci.yml/badge.svg)](https://github.com/MuhammadTahaSultan020/ecoli-amr-detection/actions/workflows/ci.yml)
+
 An assembly-based AMR screening pipeline (SPAdes + NCBI AMRFinderPlus), validated against a known-clean negative control and a published, phenotypically-confirmed multidrug-resistant clinical isolate.
 
 ## Overview
@@ -58,7 +60,7 @@ Switched to a published clinical bloodstream isolate from a sepsis patient (bioR
 | qacEdelta1 (reported as qacE) | Yes | Yes (100% identity) | Plasmid |
 | sul1 | Yes | Yes (100% identity) | Plasmid |
 
-The plasmid-borne acquired genes co-localize on a single plasmid contig (CP183491.1), consistent with the paper's IncF-type resistance plasmid; blaCTX-M-15 is additionally present in two chromosomal copies, and blaEC was detected on CP183490.1, matching the paper's own description of an IncF-type resistance plasmid. Additional quinolone-resistance point mutations (gyrA, parC, parE) and aac(3)-IIe were also detected, consistent with the paper's confirmed phenotypic resistance to ciprofloxacin and gentamicin.
+The plasmid-borne acquired genes co-localize on a single plasmid contig (CP183491.1), consistent with the paper's IncF-type resistance plasmid; blaCTX-M-15 is additionally present in two chromosomal copies, and blaEC was detected on CP183490.1. Additional quinolone-resistance point mutations (gyrA, parC, parE), aac(3)-IIe and mrx(A) (the mph(A) efflux partner) were also detected, consistent with the paper's confirmed phenotypic resistance to ciprofloxacin and gentamicin.
 
 ## Data Sources
 
@@ -69,7 +71,8 @@ The plasmid-borne acquired genes co-localize on a single plasmid contig (CP18349
 ## Requirements
 
 - SPAdes 4.3.0
-- NCBI AMRFinderPlus 4.2.7 (database version 2026-08-07.1 or later)
+- NCBI AMRFinderPlus 4.2.7, database version **2026-08-07.1** (pinned exactly; `scripts/run_amr_pipeline.sh` checks `amrfinder --database_version` and warns on any mismatch)
+- FastQC 0.12.1 and fastp 0.24.0 (pinned in `environment.yml` for reruns; they were used for QC/trimming originally but were missing from the exported environment, so their original versions were not recorded)
 - seqtk 1.5
 - SRA-Toolkit 3.4.1
 - Full environment: see `environment.yml`
@@ -81,18 +84,35 @@ conda activate amr-analysis
 
 ## Usage
 
-```bash
-# Assembly
-spades.py --isolate -1 reads_1.fastq -2 reads_2.fastq -o assembly_output -t 4
+Full pipeline (FastQC → fastp → SPAdes → assembly stats → AMRFinderPlus),
+with tool and database versions recorded to `<outdir>/versions.txt`:
 
-# AMR detection
-amrfinder -n assembly_output/contigs.fasta -O Escherichia --plus -o amr_results.tsv
+```bash
+scripts/run_amr_pipeline.sh -1 reads_1.fastq.gz -2 reads_2.fastq.gz -o rerun_k12 -t 4
+cat rerun_k12/assembly_stats.tsv
+cat rerun_k12/amr_results.tsv
+```
+
+Assembly-only mode (e.g. the finished 266631E genome, no local assembly):
+
+```bash
+scripts/run_amr_pipeline.sh --assembly genome.fasta -o rerun_266631E
+```
+
+Assembly statistics for any FASTA (contigs, total length, N50, L50, GC%):
+
+```bash
+python3 scripts/assembly_stats.py assembly/contigs.fasta
 ```
 
 ## Results Files
 
-- `amr_results.tsv` — AMRFinderPlus output for the K-12 negative control
-- `amr_results_266631E.tsv` — AMRFinderPlus output for the validated clinical isolate
+- `amr_results.tsv` — AMRFinderPlus output for the K-12 negative control (11 rows: 0 acquired core-scope AMR genes, 3 core point mutations, 8 plus-scope intrinsic/virulence/stress features)
+- `amr_results_266631E.tsv` — AMRFinderPlus output for the validated clinical isolate (37 rows)
+- `results/assembly_evidence.md` — what the committed files do and do not evidence about the 206-contig / 4,575,549 bp K-12 assembly (the assembly FASTA is not tracked; the 10 hit contigs in `amr_results.tsv` total 933,220 bp), and how to regenerate the exact statistics
+- `results/assembly_stats_reported.tsv` — reported assembly statistics with provenance per value
+- `scripts/run_amr_pipeline.sh` — full QC → assembly → AMRFinderPlus run script
+- `scripts/assembly_stats.py` — dependency-free assembly statistics (tested in `tests/`)
 
 ## Known Limitations
 

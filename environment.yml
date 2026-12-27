@@ -11,6 +11,11 @@ dependencies:
   - ca-certificates=2026.7.22
   - curl=8.21.0
   - entrez-direct=24.0
+  # FastQC/fastp: pinned for reruns (added 2026-12-26). They were used for
+  # QC/trimming in the original run but were absent from the exported
+  # environment, so their original versions were not recorded.
+  - fastp=0.24.0
+  - fastqc=0.12.1
   - gsl=2.7
   - hmmer=3.4
   - icu=78.3

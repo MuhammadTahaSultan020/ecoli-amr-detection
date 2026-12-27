@@ -1,0 +1,30 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pytest
+      - run: python -m pytest tests/ -q
+      - run: bash -n scripts/run_amr_pipeline.sh
+      - name: Pipeline script rejects missing inputs
+        run: |
+          if scripts/run_amr_pipeline.sh -o /tmp/out; then exit 1; fi
+      - name: Verify committed AMRFinderPlus tables match README claims
+        run: |
+          python3 - <<'EOF'
+          import csv
+          k12 = list(csv.DictReader(open("amr_results.tsv"), delimiter="\t"))
+          assert len(k12) == 11
+          assert not [r for r in k12 if r["Scope"] == "core" and r["Subtype"] == "AMR"]
+          clin = list(csv.DictReader(open("amr_results_266631E.tsv"), delimiter="\t"))
+          assert len(clin) == 37
+          for gene in ["blaCTX-M-15","blaTEM-1","aadA5","dfrA17","mph(A)","qacEdelta1","sul1"]:
+              hits = [r for r in clin if r["Element symbol"] == gene]
+              assert hits and all(r["% Identity to reference"] == "100.00" for r in hits), gene
+          print("table claims verified")
+          EOF

@@ -1,0 +1,10 @@
+metric	value	source
+contigs	206	reported from original SPAdes run; assembly FASTA not tracked (see assembly_evidence.md)
+total_length_bp	4575549	reported from original SPAdes run
+reference_mg1655_bp	4641652	NC_000913.3 length
+fraction_of_reference	0.9858	4575549/4641652
+hit_contigs_in_amr_results_tsv	10	computed from committed amr_results.tsv
+hit_contigs_total_bp	933220	computed from committed amr_results.tsv (lower bound on total)
+n50_bp		regenerate with scripts/assembly_stats.py on the assembly
+l50		regenerate with scripts/assembly_stats.py on the assembly
+gc_percent		regenerate with scripts/assembly_stats.py on the assembly

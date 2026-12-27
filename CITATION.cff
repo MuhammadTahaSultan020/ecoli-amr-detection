@@ -1,18 +1,12 @@
 cff-version: 1.2.0
-message: "If you use this software, please cite it using the metadata below."
+message: "If you use this work, please cite it as below."
 title: "Genomic Detection of Antimicrobial Resistance in Escherichia coli"
-abstract: "Assembly-based antimicrobial resistance gene detection in E. coli using SPAdes and AMRFinderPlus, validated against negative and multidrug-resistant clinical controls."
-authors:
+author:
   - family-names: "Sultan"
     given-names: "Muhammad Taha"
-    affiliation: "Quaid-i-Azam University, Islamabad"
     orcid: "https://orcid.org/0009-0004-8849-6334"
+    affiliation: "Quaid-i-Azam University, Islamabad"
+version: "1.0.0"
+date-released: "2026-12-26"
 repository-code: "https://github.com/MuhammadTahaSultan020/ecoli-amr-detection"
-url: "https://muhammadtahasultan020.github.io/"
 license: MIT
-keywords:
-  - amr
-  - antimicrobial resistance
-  - bioinformatics
-  - e. coli
-  - genomics
